@@ -3,6 +3,7 @@
   <div class="container footer__inner">
     <a href="#top" class="nav__brand"><span class="nav__logo">{{ p.initials }}</span><span class="nav__name">{{ p.full_name }}</span></a>
     <p class="muted">{{ p.footer_text|default:"Designed & built with passion." }}</p>
-    <p class="muted small">© {% now "Y" %} {{ p.full_name }}. All rights reserved.</p>
+    <p class="muted small">© {% now "Y" %} {{ p.full_name }}. All rights reserved.
+      · <a class="footer__admin" href="{% url 'admin:index' %}">{% if can_edit %}Edit portfolio{% else %}Admin{% endif %}</a></p>
   </div>
 </footer>
