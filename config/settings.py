@@ -17,7 +17,9 @@ SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
     "django-insecure-local-only-p6+5wq+wp(7-qfea9-n!q@#96*&w)%9-0%fxv9+4dw9",
 )
-DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+# Debug is on by default locally, but off by default on Render (which sets RENDER=true),
+# so the public site never shows Django's error pages with code and settings.
+DEBUG = os.environ.get("DJANGO_DEBUG", "0" if os.environ.get("RENDER") else "1") == "1"
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 CSRF_TRUSTED_ORIGINS = []
 
