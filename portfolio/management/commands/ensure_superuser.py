@@ -21,11 +21,16 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "").strip()
-        password = os.environ.get("DJANGO_SUPERUSER_PASSWORD", "")
+        # Stripped: a space pasted by accident into the dashboard would otherwise make the
+        # password impossible to type at the login page.
+        password = os.environ.get("DJANGO_SUPERUSER_PASSWORD", "").strip()
         email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "").strip()
 
-        if not username or not password:
-            self.stdout.write("DJANGO_SUPERUSER_USERNAME/PASSWORD not set; skipping admin setup.")
+        missing = [name for name, value in (("DJANGO_SUPERUSER_USERNAME", username),
+                                            ("DJANGO_SUPERUSER_PASSWORD", password)) if not value]
+        if missing:
+            self.stdout.write(self.style.WARNING(
+                f"ADMIN SETUP SKIPPED: environment variable(s) not set: {', '.join(missing)}"))
             return
 
         User = get_user_model()
@@ -42,4 +47,7 @@ class Command(BaseCommand):
         user.save()
 
         action = "created" if created else "updated"
-        self.stdout.write(self.style.SUCCESS(f"Superuser '{username}' {action}."))
+        works = User.objects.get(pk=user.pk).check_password(password)
+        self.stdout.write(self.style.SUCCESS(
+            f"ADMIN SETUP OK: superuser '{username}' {action}; "
+            f"login with the DJANGO_SUPERUSER_PASSWORD value {'verified' if works else 'FAILED'}."))
