@@ -1,0 +1,23 @@
+{% load portfolio_tags %}
+<section class="section" id="education">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Education</span>
+      <h2>Learning <span class="gradient-text">journey</span></h2>
+    </div>
+    <div class="edu">
+      {% for ed in education %}
+        <div class="edu__card glass reveal">
+          <span class="service__icon">{% icon 'cap' 24 %}</span>
+          <div>
+            <span class="chip">{{ ed.start_year|default:"" }}{% if ed.start_year %} – {% endif %}{{ ed.end_year|default:"Present" }}</span>
+            <h3>{{ ed.degree }}{% if ed.field %} <span class="muted">in {{ ed.field }}</span>{% endif %}</h3>
+            <p class="timeline__company">{{ ed.institution }}{% if ed.location %}<span class="muted"> · {{ ed.location }}</span>{% endif %}</p>
+            {% if ed.grade %}<p class="muted">Grade: {{ ed.grade }}</p>{% endif %}
+            {% if ed.description %}<p>{{ ed.description }}</p>{% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

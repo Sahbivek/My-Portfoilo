@@ -1,0 +1,61 @@
+/* Extra styles for the admin dashboard (Unfold theme). Works in light and dark admin modes. */
+.pfd { --pfd-a: #7c5cff; --pfd-b: #00b4e6; display: grid; gap: 1.25rem; padding-bottom: 2rem; }
+.pfd-card { background: var(--pfd-card, #fff); border: 1px solid rgb(120 120 150 / .18); border-radius: 16px; padding: 1.4rem; }
+html.dark .pfd-card { --pfd-card: rgb(255 255 255 / .03); }
+.pfd-muted { opacity: .65; }
+.pfd h1 { font-size: 1.9rem; font-weight: 700; margin: .2rem 0 .4rem; }
+.pfd h2 { font-size: 1rem; font-weight: 600; margin: 0 0 1rem; display: flex; align-items: center; gap: .6rem; }
+.pfd h2 a { margin-left: auto; font-size: .85rem; color: var(--pfd-a); }
+.pfd-eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700; color: var(--pfd-a); margin: 0; }
+
+.pfd-hero {
+  display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: space-between;
+  padding: 1.8rem; border-radius: 20px; color: #fff;
+  background: radial-gradient(circle at 15% 20%, rgb(255 255 255 / .18), transparent 40%), linear-gradient(120deg, var(--pfd-a), var(--pfd-b));
+  box-shadow: 0 20px 50px -25px rgb(124 92 255 / .9);
+}
+.pfd-hero .pfd-eyebrow { color: rgb(255 255 255 / .85); }
+.pfd-hero .pfd-muted { opacity: .9; max-width: 560px; margin: 0; }
+.pfd-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.pfd-btn {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1rem; border-radius: 999px; font-weight: 600; font-size: .9rem;
+  background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .35); color: #fff !important; transition: transform .2s;
+}
+.pfd-btn:hover { transform: translateY(-2px); }
+.pfd-btn--primary { background: #fff; color: #4b32d6 !important; }
+.pfd-btn .material-symbols-outlined { font-size: 1.15rem; }
+
+.pfd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.pfd-kpi { display: flex; align-items: center; gap: 1rem; }
+.pfd-kpi strong { display: block; font-size: 1.8rem; line-height: 1.1; }
+.pfd-kpi span.pfd-muted { font-size: .85rem; }
+.pfd-kpi-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: #fff; background: linear-gradient(135deg, var(--pfd-a), var(--pfd-b)); }
+
+.pfd-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem; }
+@media (max-width: 1024px) { .pfd-grid { grid-template-columns: 1fr; } }
+
+.pfd-chart { display: flex; align-items: flex-end; gap: .4rem; height: 210px; }
+.pfd-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .3rem; }
+.pfd-bar { width: 100%; min-height: 4px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, var(--pfd-a), var(--pfd-b)); transition: opacity .2s; }
+.pfd-col:hover .pfd-bar { opacity: .75; }
+.pfd-val { font-size: .7rem; opacity: .7; }
+.pfd-day { font-size: .62rem; opacity: .6; white-space: nowrap; }
+
+.pfd-badge { padding: .15rem .55rem; border-radius: 999px; font-size: .8rem; color: #fff; background: linear-gradient(120deg, var(--pfd-a), var(--pfd-b)); }
+.pfd-progress { height: 8px; border-radius: 99px; background: rgb(120 120 150 / .18); overflow: hidden; margin-bottom: 1rem; }
+.pfd-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--pfd-a), var(--pfd-b)); }
+.pfd-checks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.pfd-checks li { display: flex; align-items: center; gap: .45rem; font-size: .9rem; opacity: .6; }
+.pfd-checks li.done { opacity: 1; }
+.pfd-checks li.done .material-symbols-outlined { color: #22c55e; }
+.pfd-checks .material-symbols-outlined { font-size: 1.15rem; }
+
+.pfd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+.pfd-list a { display: flex; align-items: center; gap: .7rem; padding: .6rem .7rem; border-radius: 10px; }
+.pfd-list a:hover { background: rgb(124 92 255 / .08); }
+.pfd-right { margin-left: auto; white-space: nowrap; font-size: .8rem; }
+.pfd-dot { width: 9px; height: 9px; border-radius: 50%; background: rgb(120 120 150 / .35); flex-shrink: 0; }
+.pfd-dot.unread { background: #f59e0b; box-shadow: 0 0 0 4px rgb(245 158 11 / .18); }
+.pfd-avatar { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: .8rem; flex-shrink: 0; }
+.pfd-pill { padding: .15rem .6rem; border-radius: 999px; background: rgb(120 120 150 / .15); }
+.pfd-pill.on { background: rgb(34 197 94 / .15); color: #16a34a; }

@@ -1,0 +1,23 @@
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Skills</span>
+      <h2>My <span class="gradient-text">tech stack</span></h2>
+    </div>
+    <div class="skills">
+      {% for category, items in skill_groups.items %}
+        <div class="skill-card glass reveal" data-tilt>
+          <h3>{{ category }}</h3>
+          <ul>
+            {% for s in items %}
+              <li>
+                <div class="skill__row"><span>{{ s.name }}</span><span class="muted">{{ s.level }}%</span></div>
+                <div class="bar"><span style="--w: {{ s.level }}%"></span></div>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

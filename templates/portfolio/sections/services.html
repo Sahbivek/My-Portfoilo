@@ -1,0 +1,18 @@
+{% load portfolio_tags %}
+<section class="section" id="services">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>How I can <span class="gradient-text">help you</span></h2>
+    </div>
+    <div class="services">
+      {% for s in services %}
+        <div class="service glass reveal" data-tilt>
+          <span class="service__icon">{% icon s.icon 26 %}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

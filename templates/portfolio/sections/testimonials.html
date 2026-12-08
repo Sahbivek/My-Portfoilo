@@ -1,0 +1,26 @@
+{% load portfolio_tags %}
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Testimonials</span>
+      <h2>What people <span class="gradient-text">say</span></h2>
+    </div>
+    <div class="slider reveal" data-slider>
+      <div class="slider__track">
+        {% for t in testimonials %}
+          <figure class="quote glass">
+            <div class="quote__stars" aria-label="{{ t.rating }} out of 5">{% for i in t.rating|stars %}{% icon 'star' 16 %}{% endfor %}</div>
+            <blockquote>“{{ t.quote }}”</blockquote>
+            <figcaption>
+              {% if t.avatar %}<img src="{{ t.avatar.url }}" alt="{{ t.name }}" width="48" height="48">{% else %}<span class="quote__initials">{{ t.initials }}</span>{% endif %}
+              <span><strong>{{ t.name }}</strong><small class="muted">{{ t.position }}{% if t.position and t.company %}, {% endif %}{{ t.company }}</small></span>
+            </figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+      {% if testimonials|length > 1 %}
+        <div class="slider__dots" role="tablist">{% for t in testimonials %}<button type="button" aria-label="Show testimonial {{ forloop.counter }}"></button>{% endfor %}</div>
+      {% endif %}
+    </div>
+  </div>
+</section>

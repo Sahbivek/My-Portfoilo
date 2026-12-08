@@ -1,0 +1,100 @@
+{% extends 'admin/base.html' %}
+{% load i18n %}
+
+{% block title %}Dashboard | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+  {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="pfd">
+  <div class="pfd-hero">
+    <div>
+      <p class="pfd-eyebrow">Welcome back</p>
+      <h1>{{ request.user.get_full_name|default:request.user.username }}</h1>
+      <p class="pfd-muted">
+        {% if pf_is_admin %}You are a super admin: you can create users and edit every portfolio.
+        {% else %}Everything on your portfolio is edited here. Changes go live as soon as you save.{% endif %}
+      </p>
+    </div>
+    <div class="pfd-actions">
+      {% if pf_edit_url %}<a class="pfd-btn pfd-btn--primary" href="{{ pf_edit_url }}"><span class="material-symbols-outlined">edit</span>Edit my portfolio</a>{% endif %}
+      {% if pf_my_profile %}<a class="pfd-btn" href="{{ pf_my_profile.get_absolute_url }}" target="_blank"><span class="material-symbols-outlined">open_in_new</span>View live</a>{% endif %}
+      {% if pf_is_admin %}<a class="pfd-btn" href="{% url 'admin:auth_user_add' %}"><span class="material-symbols-outlined">person_add</span>New user</a>{% endif %}
+    </div>
+  </div>
+
+  <div class="pfd-kpis">
+    {% for k in pf_kpis %}
+      <div class="pfd-card pfd-kpi">
+        <span class="material-symbols-outlined pfd-kpi-icon">{{ k.icon }}</span>
+        <div><strong>{{ k.value }}</strong><span class="pfd-muted">{{ k.label }}</span></div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="pfd-grid">
+    <div class="pfd-card">
+      <h2>Portfolio views · last 14 days</h2>
+      <div class="pfd-chart" role="img" aria-label="Daily portfolio views">
+        {% for d in pf_chart %}
+          <div class="pfd-col" title="{{ d.day }}: {{ d.value }} views">
+            <span class="pfd-val">{{ d.value }}</span>
+            <span class="pfd-bar" style="height: {{ d.pct }}%"></span>
+            <span class="pfd-day">{{ d.day }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if pf_checklist %}
+      <div class="pfd-card">
+        <h2>Profile completeness <span class="pfd-badge">{{ pf_completeness }}%</span></h2>
+        <div class="pfd-progress"><span style="width: {{ pf_completeness }}%"></span></div>
+        <ul class="pfd-checks">
+          {% for c in pf_checklist %}
+            <li class="{% if c.done %}done{% endif %}"><span class="material-symbols-outlined">{% if c.done %}check_circle{% else %}radio_button_unchecked{% endif %}</span>{{ c.label }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="pfd-grid">
+    <div class="pfd-card">
+      <h2>Latest messages <a href="{% url 'admin:portfolio_contactmessage_changelist' %}">See all</a></h2>
+      <ul class="pfd-list">
+        {% for m in pf_messages %}
+          <li>
+            <a href="{% url 'admin:portfolio_contactmessage_change' m.pk %}">
+              <span class="pfd-dot {% if not m.is_read %}unread{% endif %}"></span>
+              <span><strong>{{ m.name }}</strong> <span class="pfd-muted">· {{ m.subject|default:m.body|truncatechars:50 }}</span></span>
+              <span class="pfd-muted pfd-right">{{ m.created_at|timesince }} ago</span>
+            </a>
+          </li>
+        {% empty %}
+          <li class="pfd-muted">No messages yet. They arrive here from the contact form.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% if pf_is_admin %}
+      <div class="pfd-card">
+        <h2>Portfolios <a href="{% url 'admin:portfolio_profile_changelist' %}">Manage</a></h2>
+        <ul class="pfd-list">
+          {% for pr in pf_profiles %}
+            <li>
+              <a href="{% url 'admin:portfolio_profile_change' pr.pk %}">
+                <span class="pfd-avatar" style="background: linear-gradient(135deg, {{ pr.primary_color }}, {{ pr.accent_color }})">{{ pr.initials }}</span>
+                <span><strong>{{ pr.full_name }}</strong> <span class="pfd-muted">· /u/{{ pr.slug }}/ · {{ pr.user.username }}</span></span>
+                <span class="pfd-right pfd-pill {% if pr.is_published %}on{% endif %}">{% if pr.is_published %}Published{% else %}Hidden{% endif %}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

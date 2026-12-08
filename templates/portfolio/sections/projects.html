@@ -1,0 +1,60 @@
+{% load portfolio_tags %}
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Portfolio</span>
+      <h2>Selected <span class="gradient-text">projects</span></h2>
+    </div>
+
+    {% if project_categories|length > 1 %}
+      <div class="filters reveal" role="tablist" aria-label="Filter projects">
+        <button class="filter is-active" type="button" data-filter="*">All</button>
+        {% for c in project_categories %}<button class="filter" type="button" data-filter="{{ c|slugify }}">{{ c }}</button>{% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="projects">
+      {% for pr in projects %}
+        <article class="project glass reveal{% if pr.is_featured %} project--featured{% endif %}" data-category="{{ pr.category|slugify }}" data-tilt>
+          <button class="project__media" type="button" data-modal-open="project-{{ pr.pk }}" aria-label="Open details for {{ pr.title }}">
+            {% if pr.image %}
+              <img src="{{ pr.image.url }}" alt="{{ pr.title }}" loading="lazy">
+            {% else %}
+              <span class="project__placeholder"><span>{{ pr.title|slice:":1" }}</span></span>
+            {% endif %}
+            {% if pr.is_featured %}<span class="badge">{% icon 'star' 14 %} Featured</span>{% endif %}
+          </button>
+          <div class="project__body">
+            <div class="project__top"><span class="chip chip--soft">{{ pr.category }}</span>{% if pr.year %}<span class="muted">{{ pr.year }}</span>{% endif %}</div>
+            <h3>{{ pr.title }}</h3>
+            <p>{{ pr.summary }}</p>
+            {% if pr.tech_list %}<div class="tags">{% for t in pr.tech_list %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+            <div class="project__links">
+              <button type="button" class="link" data-modal-open="project-{{ pr.pk }}">Details {% icon 'arrow' 16 %}</button>
+              {% if pr.live_url %}<a href="{{ pr.live_url }}" target="_blank" rel="noopener" class="link">Live {% icon 'external' 16 %}</a>{% endif %}
+              {% if pr.repo_url %}<a href="{{ pr.repo_url }}" target="_blank" rel="noopener" class="link">Code {% icon 'github' 16 %}</a>{% endif %}
+            </div>
+          </div>
+        </article>
+
+        <dialog class="modal" id="project-{{ pr.pk }}" aria-label="{{ pr.title }}">
+          <div class="modal__card">
+            <button class="icon-btn modal__close" type="button" data-modal-close aria-label="Close">{% icon 'close' 20 %}</button>
+            {% if pr.image %}<img src="{{ pr.image.url }}" alt="{{ pr.title }}" class="modal__img">{% endif %}
+            <div class="modal__body">
+              <div class="project__top"><span class="chip chip--soft">{{ pr.category }}</span>{% if pr.year %}<span class="muted">{{ pr.year }}</span>{% endif %}</div>
+              <h3>{{ pr.title }}</h3>
+              <p class="lead">{{ pr.summary }}</p>
+              {% if pr.description %}{{ pr.description|linebreaks }}{% endif %}
+              {% if pr.tech_list %}<div class="tags">{% for t in pr.tech_list %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+              <div class="hero__cta">
+                {% if pr.live_url %}<a href="{{ pr.live_url }}" target="_blank" rel="noopener" class="btn btn--primary">Visit live site {% icon 'external' 16 %}</a>{% endif %}
+                {% if pr.repo_url %}<a href="{{ pr.repo_url }}" target="_blank" rel="noopener" class="btn btn--ghost">{% icon 'github' 16 %} Source code</a>{% endif %}
+              </div>
+            </div>
+          </div>
+        </dialog>
+      {% endfor %}
+    </div>
+  </div>
+</section>

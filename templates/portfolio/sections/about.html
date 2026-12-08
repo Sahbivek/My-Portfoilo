@@ -1,0 +1,27 @@
+{% load portfolio_tags %}
+<section class="section" id="about">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">About me</span>
+      <h2>Turning ideas into <span class="gradient-text">real products</span></h2>
+    </div>
+    <div class="about">
+      <div class="about__text reveal">
+        {% for para in p.about_paragraphs %}<p>{{ para }}</p>{% empty %}<p>{{ p.tagline }}</p>{% endfor %}
+        <ul class="about__facts">
+          {% if p.location %}<li>{% icon 'pin' 18 %}<span>{{ p.location }}</span></li>{% endif %}
+          {% if p.public_email %}<li>{% icon 'mail' 18 %}<a href="mailto:{{ p.public_email }}">{{ p.public_email }}</a></li>{% endif %}
+          {% if p.phone %}<li>{% icon 'phone' 18 %}<a href="tel:{{ p.phone }}">{{ p.phone }}</a></li>{% endif %}
+        </ul>
+      </div>
+      {% if p.show_stats %}
+        <div class="stats">
+          {% if p.years_experience %}<div class="stat glass reveal"><strong data-count="{{ p.years_experience }}">0</strong><span>Years experience</span></div>{% endif %}
+          {% if p.projects_done %}<div class="stat glass reveal"><strong data-count="{{ p.projects_done }}">0</strong><span>Projects delivered</span></div>{% endif %}
+          {% if p.happy_clients %}<div class="stat glass reveal"><strong data-count="{{ p.happy_clients }}">0</strong><span>Happy clients</span></div>{% endif %}
+          {% if p.awards %}<div class="stat glass reveal"><strong data-count="{{ p.awards }}">0</strong><span>Awards</span></div>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

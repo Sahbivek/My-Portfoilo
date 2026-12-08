@@ -1,0 +1,32 @@
+{% load portfolio_tags %}
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Experience</span>
+      <h2>Where I've <span class="gradient-text">made an impact</span></h2>
+    </div>
+    <ol class="timeline">
+      {% for e in experience %}
+        <li class="timeline__item reveal">
+          <span class="timeline__dot">{% icon 'briefcase' 16 %}</span>
+          <div class="timeline__card glass">
+            <div class="timeline__meta">
+              <span class="chip">{{ e.start_date|date:"M Y" }} – {% if e.is_current %}Present{% elif e.end_date %}{{ e.end_date|date:"M Y" }}{% else %}Present{% endif %}</span>
+              {% if e.employment_type %}<span class="chip chip--soft">{{ e.employment_type }}</span>{% endif %}
+              {% if e.is_current %}<span class="chip chip--live">Current</span>{% endif %}
+            </div>
+            <h3>{{ e.role }}</h3>
+            <p class="timeline__company">
+              {% if e.company_url %}<a href="{{ e.company_url }}" target="_blank" rel="noopener">{{ e.company }}</a>{% else %}{{ e.company }}{% endif %}
+              {% if e.location %}<span class="muted"> · {{ e.location }}</span>{% endif %}
+            </p>
+            {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+            {% if e.highlight_list %}
+              <ul class="ticks">{% for h in e.highlight_list %}<li>{% icon 'check' 16 %}<span>{{ h }}</span></li>{% endfor %}</ul>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

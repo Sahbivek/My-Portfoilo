@@ -1,0 +1,64 @@
+{% load portfolio_tags %}
+<section class="hero" id="home">
+  <div class="hero__bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="grid-lines"></span></div>
+  <div class="container hero__inner">
+    <div class="hero__text">
+      {% if p.available_for_work %}
+        <span class="pill pill--live reveal"><span class="dot"></span>{{ p.availability_text|default:"Available for work" }}</span>
+      {% endif %}
+      <h1 class="hero__title reveal">Hi, I'm <span class="gradient-text">{{ p.full_name }}</span></h1>
+      {% if p.roles_list %}
+        <p class="hero__roles reveal" aria-label="{{ p.typing_roles }}">
+          <span class="typed" data-roles="{{ p.roles_list|join:'|' }}">{{ p.roles_list.0 }}</span><span class="caret"></span>
+        </p>
+      {% elif p.headline %}
+        <p class="hero__roles reveal">{{ p.headline }}</p>
+      {% endif %}
+      {% if p.tagline %}<p class="hero__tagline reveal">{{ p.tagline }}</p>{% endif %}
+      <div class="hero__cta reveal">
+        {% if p.hire_enabled %}
+          <button type="button" class="btn btn--primary btn--hire magnetic" data-modal-open="hire-modal">{% icon 'sparkles' 18 %} {{ p.hire_button_text }}</button>
+          {% if p.show_projects and projects %}<a href="#projects" class="btn btn--ghost magnetic">View my work {% icon 'arrow' 18 %}</a>{% endif %}
+          {% if p.resume %}<a href="{{ p.resume.url }}" class="btn btn--ghost btn--icon magnetic" download title="Download CV" aria-label="Download CV">{% icon 'download' 18 %}<span class="btn__label">CV</span></a>{% endif %}
+        {% else %}
+          {% if p.show_projects and projects %}<a href="#projects" class="btn btn--primary magnetic">View my work {% icon 'arrow' 18 %}</a>{% endif %}
+          {% if p.resume %}<a href="{{ p.resume.url }}" class="btn btn--ghost magnetic" download>{% icon 'download' 18 %} Download CV</a>
+          {% elif p.show_contact %}<a href="#contact" class="btn btn--ghost magnetic">Contact me</a>{% endif %}
+        {% endif %}
+      </div>
+      {% if p.hire_enabled and p.engagements_list %}
+        <p class="hero__open reveal"><span class="muted">Open to</span>{% for e in p.engagements_list %}<span class="chip chip--soft">{{ e }}</span>{% endfor %}</p>
+      {% endif %}
+      {% if socials %}
+        <div class="socials reveal">
+          {% for s in socials %}
+            <a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.get_platform_display }}" title="{{ s.get_platform_display }}">{% icon s.platform 20 %}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="hero__visual reveal" data-tilt>
+      <div class="avatar-ring">
+        {% if p.avatar %}
+          <img src="{{ p.avatar.url }}" alt="{{ p.full_name }}" class="avatar" width="360" height="360">
+        {% else %}
+          <div class="avatar avatar--initials">{{ p.initials }}</div>
+        {% endif %}
+      </div>
+      {% if p.headline %}<div class="float-card fc1">{% icon 'briefcase' 18 %}<span>{{ p.headline|truncatechars:34 }}</span></div>{% endif %}
+      {% if p.location %}<div class="float-card fc2">{% icon 'pin' 18 %}<span>{{ p.location }}</span></div>{% endif %}
+      {% if p.years_experience %}<div class="float-card fc3"><strong>{{ p.years_experience }}+</strong><span>years<br>experience</span></div>{% endif %}
+    </div>
+  </div>
+
+  {% if skill_marquee %}
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        {% for s in skill_marquee %}<span>{{ s }}</span>{% endfor %}
+        {% for s in skill_marquee %}<span>{{ s }}</span>{% endfor %}
+      </div>
+    </div>
+  {% endif %}
+  <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+</section>

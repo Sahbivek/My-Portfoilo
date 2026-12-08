@@ -1,0 +1,27 @@
+{% load portfolio_tags %}
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a href="#top" class="nav__brand" aria-label="{{ p.full_name }} – home">
+      <span class="nav__logo">{{ p.initials }}</span>
+      <span class="nav__name">{{ p.full_name }}</span>
+    </a>
+    <nav class="nav__links" data-menu>
+      {% if p.show_about %}<a href="#about">About</a>{% endif %}
+      {% if p.show_skills and skill_groups %}<a href="#skills">Skills</a>{% endif %}
+      {% if p.show_experience and experience %}<a href="#experience">Experience</a>{% endif %}
+      {% if p.show_projects and projects %}<a href="#projects">Projects</a>{% endif %}
+      {% if p.show_services and services %}<a href="#services">Services</a>{% endif %}
+      {% if p.show_testimonials and testimonials %}<a href="#testimonials">Reviews</a>{% endif %}
+      {% if p.hire_enabled %}
+        {% if p.show_contact %}<a href="#contact">Contact</a>{% endif %}
+        <button type="button" class="nav__cta nav__hire" data-modal-open="hire-modal">{% icon 'sparkles' 16 %}<span>{{ p.hire_button_text }}</span></button>
+      {% elif p.show_contact %}<a href="#contact" class="nav__cta">Let's talk</a>{% endif %}
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark mode">
+        <span class="show-dark">{% icon 'sun' 18 %}</span><span class="show-light">{% icon 'moon' 18 %}</span>
+      </button>
+      <button class="icon-btn nav__burger" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">{% icon 'menu' 20 %}</button>
+    </div>
+  </div>
+</header>

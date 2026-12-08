@@ -1,0 +1,26 @@
+{% extends "portfolio/base.html" %}
+{% load portfolio_tags %}
+{% block title %}People{% endblock %}
+{% block body %}
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <main class="section directory">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="eyebrow">Directory</span>
+        <h2>Meet the <span class="gradient-text">people</span></h2>
+      </div>
+      <div class="people">
+        {% for person in people %}
+          <a class="person glass reveal" href="{{ person.get_absolute_url }}" style="--primary: {{ person.primary_color }}; --accent: {{ person.accent_color }}">
+            {% if person.avatar %}<img src="{{ person.avatar.url }}" alt="{{ person.full_name }}">{% else %}<span class="avatar--initials small-av">{{ person.initials }}</span>{% endif %}
+            <strong>{{ person.full_name }}</strong>
+            <span class="muted">{{ person.headline }}</span>
+            <span class="link">View portfolio {% icon 'arrow' 16 %}</span>
+          </a>
+        {% empty %}
+          <p class="muted">No published portfolios yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Portfolio coming soon{% endblock %}
+{% block body %}
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <main class="empty">
+    <div class="glass empty__card">
+      <h1 class="gradient-text">Portfolio coming soon</h1>
+      <p class="muted">No portfolio has been published yet.</p>
+      <a class="btn btn--primary" href="{% url 'admin:index' %}">Open the admin</a>
+    </div>
+  </main>
+{% endblock %}
