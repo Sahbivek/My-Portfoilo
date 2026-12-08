@@ -8,6 +8,8 @@ DJANGO_SECRET_KEY, DJANGO_DEBUG=0 and DJANGO_ALLOWED_HOSTS.
 import os
 from pathlib import Path
 
+import dj_database_url
+
 from django.templatetags.static import static
 from django.urls import reverse_lazy
 
@@ -75,11 +77,14 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+# Uses DATABASE_URL when set (e.g. a PostgreSQL database on Render or Neon), so data
+# survives redeploys; otherwise the local SQLite file.
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
 }
 
 AUTH_PASSWORD_VALIDATORS = [
